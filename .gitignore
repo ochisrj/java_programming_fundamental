@@ -2,3 +2,6 @@
 .idea/
 .out/
 .Programming_fundimental.iml/
+.vscode/
+out/
+java_programming_fundamental.iml
