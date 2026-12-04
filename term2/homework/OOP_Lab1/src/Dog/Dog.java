@@ -4,7 +4,7 @@ public class Dog {
     String name;
     String breed;
 
-    public Dog(){
+    Dog(){
         name = "UNKNOWN";
         breed = "UNKNOWN";
     }
