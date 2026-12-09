@@ -42,6 +42,7 @@ public class Tester {
         } else {
             longestLine = "Line C";
         }
+        System.out.println("The longest line is "+ longestLine);
 
     }
 
