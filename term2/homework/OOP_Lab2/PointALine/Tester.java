@@ -34,6 +34,7 @@ public class Tester {
         Line LineC = new Line(xStart,yStart,xEnd,yEnd);
         System.out.println("Line C : " + LineC.toString());
         System.out.printf("Distance : %.2f\n",LineC.distance());
+
         String longestLine;
         if (LineA.distance() >= LineB.distance() && LineA.distance() >= LineC.distance()) {
             longestLine = "Line A";
