@@ -12,7 +12,7 @@ public class Wallet {
     }
 
     public int getBalance() {
-        return balance; // ดฟดฟ
+        return balance;
     }
 
     public void putMoney(int money) {

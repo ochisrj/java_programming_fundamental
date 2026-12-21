@@ -31,6 +31,12 @@ public class Fraction {
         System.out.println(num + "/" + den);
     }
 
+    public boolean isEqual(Fraction f2) {
+        Fraction a = this.makeNewFormat();
+        Fraction b = f2.makeNewFormat();
+        return a.num == b.num && a.den == b.den;
+    }
+
     private int gcd(int a,int b){
         a = Math.abs(a);
         b = Math.abs(b);
