@@ -1,86 +1,95 @@
 package term2.homework.OOP_Lab3.BookShell;
 
-import java.util.Scanner;
-
+/**
+ * คลาส {@code Library} ทำหน้าที่จัดการรายการหนังสือในห้องสมุด
+ * รองรับการค้นหา การยืม การคืน และการแสดงรายการหนังสือทั้งหมด
+ */
 public class Library {
-    private Book[] book;
+    private Book[] book; // อาร์เรย์เก็บหนังสือทั้งหมดในห้องสมุด
 
-    Library(){
-
-    }
+    /**
+     * สร้างออบเจกต์ห้องสมุดจากอาร์เรย์ของหนังสือ
+     *
+     * @param book อาร์เรย์ของ {@link Book}
+     */
     public Library(Book[] book) {
         this.book = book;
     }
 
-    public int searchBook() {
-        Scanner sc = new Scanner(System.in);
-        System.out.print("Enter [id/title] of book : ");
-        String wantB = sc.nextLine();
+    /**
+     * ค้นหาหนังสือจากรหัสหรือชื่อหนังสือ (ไม่สนใจตัวพิมพ์เล็ก-ใหญ่)
+     *
+     * @param wantB รหัสหนังสือหรือชื่อหนังสือที่ต้องการค้นหา
+     * @return ตำแหน่ง index ของหนังสือที่พบ หรือ {@code -1} หากไม่พบ
+     */
+    public int searchBook(String wantB) {
+        // ป้องกันกรณีอาร์เรย์หรือคำค้นหาเป็น null
+        if (book == null || wantB == null) {
+            return -1;
+        }
 
         for (int i = 0; i < book.length; i++) {
-            String id = book[i].getBookID();
-            String title = book[i].getTitle();
-
-            if (id.equals(wantB) || title.equals(wantB)) {
-                return i; // เจอแล้ว ส่งตำแหน่ง index กลับไป
+            if (book[i] != null) {
+                // เทียบทั้งรหัสหนังสือและชื่อหนังสือ
+                if (wantB.equalsIgnoreCase(book[i].getBookID()) || wantB.equalsIgnoreCase(book[i].getTitle())) {
+                    return i;
+                }
             }
         }
-        return -1; // วนจนจบแล้วยังไม่เจอ
+        return -1; // ไม่พบหนังสือที่ตรงกัน
     }
 
+    /**
+     * ดำเนินการยืมหนังสือตามรหัสหรือชื่อที่ระบุ
+     *
+     * @param wantB รหัสหนังสือหรือชื่อหนังสือที่ต้องการยืม
+     */
     public void borrowBook(String wantB) {
-        boolean found = false;
-
-        for (int i = 0; i < book.length; i++) {
-            String id = book[i].getBookID();
-            String title = book[i].getTitle();
-
-            if (id.equals(wantB) || title.equals(wantB)) {
-                found = true;
-
-                if (book[i].getStatus() == 'A') {
-                    book[i].updateStatus();
-                    System.out.println(wantB + " can borrow.");
-                } else {
-                    System.out.println(wantB + " is borrowing. Sorry!");
-                }
-                break; // เจอหนังสือแล้ว หยุดวนลูปได้เลย
-            }
+        int idx = searchBook(wantB);
+        if (idx == -1) {
+            System.out.println("Sorry, this book cannot be found in our library.");
+            return;
         }
 
-        if (!found) {
-            System.out.println("Sorry, this book cannot be found in our library.");
+        if (book[idx].getStatus() == 'B') {
+            System.out.println(wantB + " is borrowing. Sorry!");
+        } else {
+            book[idx].updateStatus(); // อัปเดตสถานะเป็นถูกยืม ('B')
+            System.out.println(wantB + " can borrow.");
         }
     }
 
+    /**
+     * ดำเนินการคืนหนังสือตามรหัสหรือชื่อที่ระบุ
+     *
+     * @param wantB รหัสหนังสือหรือชื่อหนังสือที่ต้องการคืน
+     */
     public void returnBook(String wantB) {
-        boolean found = false;
-
-        for (int i = 0; i < book.length; i++) {
-            String id = book[i].getBookID();
-            String title = book[i].getTitle();
-
-            if (id.equals(wantB) || title.equals(wantB)) {
-                found = true;
-
-                if (book[i].getStatus() == 'U') {
-                    book[i].updateStatus();
-                    System.out.println(wantB + " has been returned.");
-                } else {
-                    System.out.println(wantB + " is already available.");
-                }
-                break;
-            }
+        int idx = searchBook(wantB);
+        if (idx == -1) {
+            System.out.println("Sorry, this book cannot be found in our library.");
+            return;
         }
 
-        if (!found) {
-            System.out.println("Sorry, this book cannot be found in our library.");
+        if (book[idx].getStatus() == 'A') {
+            System.out.println(wantB + " is already available.");
+        } else {
+            book[idx].updateStatus(); // อัปเดตสถานะกลับเป็นว่าง ('A')
+            System.out.println(wantB + " has been returned.");
         }
     }
 
+    /**
+     * แสดงข้อมูลหนังสือทั้งหมดในห้องสมุด
+     */
     public void showAllBook() {
+        if (book == null || book.length == 0) {
+            System.out.println("No books in the library.");
+            return;
+        }
+
         for (int i = 0; i < book.length; i++) {
-            System.out.println(book[i]); // เรียก toString() ของ Book ให้เอง
+            System.out.println(book[i].toString());
         }
     }
 }
